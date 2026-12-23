@@ -206,6 +206,7 @@ export default function ReceiptPage() {
     <div style={pageStyle}>
       <Head>
         <title>Receipts | Titanium Geometry</title>
+        <meta name="description" content="Create receipts for Titanium Geometry sales." />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="manifest" href="/manifest.webmanifest" />

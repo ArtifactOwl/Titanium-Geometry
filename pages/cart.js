@@ -115,6 +115,7 @@ export default function CartPage() {
     <div style={pageStyle}>
       <Head>
         <title>Cart | Titanium Geometry</title>
+        <meta name="description" content="Review the one-of-a-kind titanium pieces in your cart and check out securely with PayPal." />
         <meta name="robots" content="noindex" />
         <link rel="icon" href="/favicon.ico" />
       </Head>

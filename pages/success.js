@@ -10,6 +10,7 @@ export default function Success() {
     <div style={pageStyle}>
       <Head>
         <title>Thank You | Titanium Geometry</title>
+        <meta name="description" content="Thank you for your order from Titanium Geometry." />
         <meta name="robots" content="noindex" />
         <link rel="icon" href="/favicon.ico" />
       </Head>

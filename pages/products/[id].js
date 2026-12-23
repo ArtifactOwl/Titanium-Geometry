@@ -30,6 +30,7 @@ import {
   liveStatus,
   separatePrice,
 } from "../../lib/bundles";
+import { productDescription, productTitle } from "../../lib/seo";
 
 // The bullet list under Details, used unless a product overrides it. Knives and
 // tools need their own — the weight and the "never crack or peel" line are
@@ -65,6 +66,32 @@ export function detailsFor(product) {
     if (lines.length) return lines;
   }
   return standardDetailsFor(product);
+}
+
+// Build one HTML file per product, so its title and description are in the page
+// that search engines and link previews fetch rather than added by the browser.
+export function getStaticPaths() {
+  return {
+    paths: products.products.map((p) => ({ params: { id: p.id } })),
+    fallback: false,
+  };
+}
+
+export function getStaticProps() {
+  return { props: {} };
+}
+
+/** Title and description, looked up by id so they're there before the page loads. */
+function ProductHead({ id }) {
+  const product = products.products.find((p) => p.id === id);
+  if (!product) return null;
+  return (
+    <Head>
+      <title>{productTitle(product)}</title>
+      <meta name="description" content={productDescription(product)} />
+      <link rel="icon" href="/favicon.ico" />
+    </Head>
+  );
 }
 
 export default function ProductPage() {
@@ -121,7 +148,7 @@ export default function ProductPage() {
   }, [product]);
 
   if (!product) {
-    return <div style={pageStyle}><p>Loading...</p></div>;
+    return <div style={pageStyle}><ProductHead id={id} /><p>Loading...</p></div>;
   }
 
   const pricing = priceInfo(product);
@@ -139,11 +166,7 @@ export default function ProductPage() {
 
   return (
     <div style={pageStyle}>
-      <Head>
-        <title>{product.name} | Titanium Geometry</title>
-        <meta name="description" content={product.description || `${product.name} - Unique titanium pendant`} />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <ProductHead id={id} />
 
       <Header />
 
