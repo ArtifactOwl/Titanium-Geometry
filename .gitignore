@@ -5,6 +5,7 @@ ai-descriptions-images/
 data/products.json.bak
 __pycache__/
 public/facebook-feed.csv
+public/sitemap.xml
 descriptions.json
 AGENTS.md
 .env*.local

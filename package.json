@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/generate-facebook-feed.js && next build",
+    "build": "node scripts/generate-facebook-feed.js && node scripts/generate-sitemap.js && next build",
     "feed": "node scripts/generate-facebook-feed.js",
     "start": "next start"
   },
