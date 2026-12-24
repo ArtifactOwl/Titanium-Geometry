@@ -1,8 +1,10 @@
 import React, { useEffect } from "react";
+import Head from "next/head";
 import Script from "next/script";
 import { useRouter } from "next/router";
 import { CartProvider } from "../lib/cart";
 import { pixelEnabled, pixelInitScript, trackPageView } from "../lib/fbpixel";
+import { canonicalUrl } from "../lib/seo";
 
 // Global styles
 const globalStyles = `
@@ -146,6 +148,12 @@ export default function App({ Component, pageProps }) {
 
   return (
     <CartProvider>
+      {/* Error pages stand in for addresses that don't exist, so they get none. */}
+      {!["/404", "/_error"].includes(router.pathname) && (
+        <Head>
+          <link rel="canonical" href={canonicalUrl(router.asPath)} />
+        </Head>
+      )}
       <style jsx global>{globalStyles}</style>
       {pixelEnabled && (
         <Script id="fb-pixel" strategy="afterInteractive">
